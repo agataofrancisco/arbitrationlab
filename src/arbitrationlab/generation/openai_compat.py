@@ -57,7 +57,13 @@ class OpenAICompatibleProvider:
         key = source.get(KEY_ENV, "")
         if not key:
             raise ValueError(f"defina {KEY_ENV} para usar o fornecedor {name}")
-        return cls(name, model=model, api_key=key, cost_per_call_usd=cost_per_call_usd)
+        return cls(
+            name,
+            model=model,
+            api_key=key,
+            base_url=source.get("ARBITRATIONLAB_OPENAI_BASE_URL", "https://api.openai.com/v1"),
+            cost_per_call_usd=cost_per_call_usd,
+        )
 
     async def extract(self, text: str, schema: dict[str, Any]) -> dict[str, Any]:
         payload = {
